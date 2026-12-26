@@ -1,17 +1,43 @@
-# My portfolio website
+# Jasbir Singh — Portfolio
 
-This is my personal portfolio, built with React and Tailwind CSS. I use it to share my studies and the projects I'm working on in Python, AI, data analysis and game development.
+My personal portfolio website, built with React and Tailwind CSS.
+
+I'm currently studying Artificial Intelligence and Cybersecurity at the University of Klagenfurt in Austria. I use this website to share my projects, what I'm learning, and some of my earlier work in game development.
+
+**Live website:** [portfolio-owo.netlify.app](https://portfolio-owo.netlify.app/)
+
+## Projects
+
+- **30 Days of Python (in progress)** — working on projects in data analysis, machine learning and automation.
+- **Titanic EDA** — exploring passenger data and survival patterns.
+- **Employee Data Preprocessing** — cleaning data and building a preprocessing pipeline.
+- **Luna AI** — a command-line chatbot.
+- **Expense Tracker** — tracking personal expenses with Python and SQLite.
+- **Task Tracker** — a gamified productivity tool.
+- **Farming RPG** — a small game project built with Unity and C#.
+
+## Built with
+
+- React
+- JavaScript
+- Tailwind CSS
+- Framer Motion
+- Web3Forms
+
+Hosted on Netlify.
 
 ## Run locally
 
-You'll need Node.js and npm.
+Make sure Node.js and npm are installed.
 
 ```bash
+git clone https://github.com/Jasbir012/Portfolio-Website-.git
+cd Portfolio-Website-
 npm ci
 npm start
 ```
 
-Open http://localhost:3000 in your browser.
+Open [localhost:3000](http://localhost:3000).
 
 ## Build and test
 
@@ -20,26 +46,8 @@ npm run build
 npm test -- --watchAll=false
 ```
 
-The production website is generated in the `build` folder. For Netlify, use `npm run build` as the build command and `build` as the publish directory.
+## Contact
 
-## Editing the site
-
-- `src/Pages/Home.jsx`: introduction
-- `src/Pages/About.jsx`: education and skills
-- `src/Pages/Projects.jsx`: project descriptions and links
-- `src/Pages/Contact.jsx`: contact information and form
-- `public/assets/`: project screenshots
-
-The contact form uses Web3Forms. It keeps my original access key. Check that the key still delivers messages to the right inbox before deploying. The direct email link is also available.
-
-## GitHub
-
-To update an existing clone, copy these project files into the cloned repository (keep its hidden `.git` folder), then run:
-
-```bash
-git add .
-git commit -m "Update portfolio with current studies and projects"
-git push
-```
-
-The ZIP does not include `node_modules` or Git history. Install dependencies with `npm ci`.
+- [GitHub](https://github.com/Jasbir012)
+- [LinkedIn](https://www.linkedin.com/in/jasbir-singh12/)
+- [itch.io](https://nightmare1n.itch.io/)
