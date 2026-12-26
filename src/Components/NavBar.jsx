@@ -1,36 +1,29 @@
 import { useState } from "react";
 
+const links = [
+  ["Home", "#home"],
+  ["About", "#about"],
+  ["Projects", "#projects"],
+  ["Contact", "#contact"],
+];
+
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const toggleMenu = () => setIsOpen(!isOpen);
-
   return (
-    <nav className="bg-gray-900 text-white fixed w-full top-0 left-0 shadow-md z-50">
+    <nav aria-label="Main navigation" className="bg-gray-900/95 text-white fixed w-full top-0 left-0 border-b border-gray-800 z-50 backdrop-blur-md">
       <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-blue-400">Jasbir</h1>
-
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex space-x-8">
-          <li><a href="#home" className="hover:text-blue-400">Home</a></li>
-          <li><a href="#about" className="hover:text-blue-400">About</a></li>
-          <li><a href="#projects" className="hover:text-blue-400">Projects</a></li>
-          <li><a href="#contact" className="hover:text-blue-400">Contact</a></li>
+        <a href="#home" className="text-xl font-bold text-blue-400" onClick={() => setIsOpen(false)}>Jasbir Singh</a>
+        <ul className="hidden md:flex gap-8">
+          {links.map(([label, href]) => <li key={href}><a href={href} className="hover:text-blue-400">{label}</a></li>)}
         </ul>
-
-        {/* Mobile Menu Button */}
-        <button onClick={toggleMenu} className="md:hidden text-2xl focus:outline-none">
-          ☰
+        <button type="button" onClick={() => setIsOpen(!isOpen)} className="md:hidden p-2 text-xl" aria-label={isOpen ? "Close menu" : "Open menu"} aria-expanded={isOpen} aria-controls="mobile-menu">
+          <i className={isOpen ? "fa-solid fa-xmark" : "fa-solid fa-bars"} aria-hidden="true" />
         </button>
       </div>
-
-      {/* Mobile Menu */}
       {isOpen && (
-        <ul className="md:hidden bg-gray-800 px-6 pb-4 space-y-3">
-          <li><a href="#home" onClick={toggleMenu} className="block hover:text-blue-400">Home</a></li>
-          <li><a href="#about" onClick={toggleMenu} className="block hover:text-blue-400">About</a></li>
-          <li><a href="#projects" onClick={toggleMenu} className="block hover:text-blue-400">Projects</a></li>
-          <li><a href="#contact" onClick={toggleMenu} className="block hover:text-blue-400">Contacts</a></li>
+        <ul id="mobile-menu" className="md:hidden bg-gray-800 px-6 py-4 space-y-3">
+          {links.map(([label, href]) => <li key={href}><a href={href} onClick={() => setIsOpen(false)} className="block py-1 hover:text-blue-400">{label}</a></li>)}
         </ul>
       )}
     </nav>

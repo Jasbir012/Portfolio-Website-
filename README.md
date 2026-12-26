@@ -1,70 +1,45 @@
-# Getting Started with Create React App
+# My portfolio website
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This is my personal portfolio, built with React and Tailwind CSS. I use it to share my studies and the projects I'm working on in Python, AI, data analysis and game development.
 
-## Available Scripts
+## Run locally
 
-In the project directory, you can run:
+You'll need Node.js and npm.
 
-### `npm start`
+```bash
+npm ci
+npm start
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Open http://localhost:3000 in your browser.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Build and test
 
-### `npm test`
+```bash
+npm run build
+npm test -- --watchAll=false
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The production website is generated in the `build` folder. For Netlify, use `npm run build` as the build command and `build` as the publish directory.
 
-### `npm run build`
+## Editing the site
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- `src/Pages/Home.jsx`: introduction
+- `src/Pages/About.jsx`: education and skills
+- `src/Pages/Projects.jsx`: project descriptions and links
+- `src/Pages/Contact.jsx`: contact information and form
+- `public/assets/`: project screenshots
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The contact form uses Web3Forms. It keeps my original access key. Check that the key still delivers messages to the right inbox before deploying. The direct email link is also available.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## GitHub
 
-### `npm run eject`
+To update an existing clone, copy these project files into the cloned repository (keep its hidden `.git` folder), then run:
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+git add .
+git commit -m "Update portfolio with current studies and projects"
+git push
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The ZIP does not include `node_modules` or Git history. Install dependencies with `npm ci`.

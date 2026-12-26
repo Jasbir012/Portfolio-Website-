@@ -1,47 +1,28 @@
-import { motion } from "framer-motion";
-
-function ProjectCard({ title, description, image, github, demo }) {
+function ProjectCard({ title, description, image, icon, category, tags, github, githubLabel = "GitHub", demo }) {
   return (
-    <motion.div
-      className="bg-gray-800 rounded-xl overflow-hidden shadow-lg hover:shadow-blue-400/30 transition-all border border-gray-700 hover:border-blue-400 flex flex-col"
-      whileHover={{ scale: 1.03 }}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      {/* Project Image */}
-      <img src={image} alt={title} className="w-full h-auto object-cover" />
-
-      {/* Content */}
-      <div className="p-5 flex flex-col flex-grow">
-        <h3 className="text-2xl font-semibold text-blue-400 mb-2">{title}</h3>
-        <p className="text-gray-300 flex-grow">{description}</p>
-
-        {/* Buttons */}
-        <div className="mt-4 flex space-x-3">
-          {github && (
-            <a
-              href={github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 bg-gray-700 rounded-lg border border-gray-600 hover:border-blue-400 transition-all"
-            >
-              GitHub
-            </a>
-          )}
-          {demo && (
-            <a
-              href={demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 bg-blue-500 rounded-lg hover:bg-blue-600 transition-all text-white"
-            >
-              Demo
-            </a>
-          )}
+    <article className="bg-gray-800 rounded-xl overflow-hidden border border-gray-700 hover:border-blue-400 transition-colors flex flex-col">
+      {image ? (
+        <img src={image} alt={title + " project screenshot"} loading="lazy" className="w-full h-44 object-contain bg-gray-900" />
+      ) : (
+        <div className="w-full h-44 flex items-center justify-center bg-gradient-to-br from-gray-900 to-blue-900/50" aria-hidden="true">
+          <i className={`fa-solid ${icon} text-5xl text-blue-300`} />
         </div>
+      )}
+      <div className="p-5 flex flex-col flex-grow">
+        <p className="text-xs font-medium text-blue-300 mb-2">{category}</p>
+        <h3 className="text-xl font-semibold text-white mb-3">{title}</h3>
+        <p className="text-gray-300 leading-relaxed flex-grow text-sm">{description}</p>
+        <ul className="flex flex-wrap gap-2 mt-4">
+          {tags.map((tag) => <li key={tag} className="text-xs text-gray-200 bg-gray-700 px-2 py-1 rounded">{tag}</li>)}
+        </ul>
+        {(github || demo) && (
+          <div className="mt-5 flex flex-wrap gap-3">
+            {github && <a href={github} target="_blank" rel="noopener noreferrer" aria-label={githubLabel + " – " + title} className="px-4 py-2 text-sm bg-gray-700 rounded-lg border border-gray-600 hover:border-blue-400 transition-colors">{githubLabel} ↗</a>}
+            {demo && <a href={demo} target="_blank" rel="noopener noreferrer" aria-label={"Demo – " + title} className="px-4 py-2 text-sm bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors">Demo ↗</a>}
+          </div>
+        )}
       </div>
-    </motion.div>
+    </article>
   );
 }
 
